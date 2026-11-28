@@ -245,6 +245,18 @@ The initial structure is:
 7. `regional_links` regional alternatives on the national variant;
 8. `local_offices` physical offices on regional variants.
 
+The 2026-11-28 [Price extension](hierarchy-section-headers-specification-2026-11-25.md)
+adds a page-owned `price` slot, provisionally placed between intent introductory text and FAQ
+without reordering the existing slots. It is visible from the first intent publication and cannot
+be disabled, like the existing page Price slots. The national intent uses the localized global
+Price as its source; a regional intent uses the assembled Price of its own national intent in the
+same locale.
+It does not inherit Price from the practice, service, problem or practice collection to which the intent
+is linked. This is a new shared-section exception, not inheritance of intent-owned copy or
+an automatic change to existing published snapshots. Without an explicit item override, the
+intent resolves the full published global price list of its locale. The Price item rules remain
+unchanged.
+
 The agreed [unified Intro contract](service-hierarchy-intro-specification-2026-11-24.md) specifies the
 four fields, validation, transition and site rendering for `intent_intro`. It remains page-owned
 for every variant. The separate `intent_intro_text` section is unchanged.

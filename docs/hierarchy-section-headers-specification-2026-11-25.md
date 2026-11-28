@@ -1,22 +1,31 @@
-# Unified section headers for Practice, Service and Problem pages
+# Unified section headers for Practice, Service, Problem and Intent pages
 
-Status: agreed specification, 2026-11-25. This document does not record implementation or rollout.
-It supersedes the header field and validation rules for the nine editable slots listed below.
+Status: original nine-slot specification agreed 2026-11-25; Price extension agreed 2026-11-28.
+This document does not record implementation or rollout of the Price extension. It supersedes the
+header field and validation rules for the nine original editable slots and the four page-owned Price
+placements listed below.
 
 ## 1. Scope
 
-| Block | Practice | Service | Problem |
-| --- | --- | --- | --- |
-| Services | `practice_services_block` | — | — |
-| Actions | `practice_actions` | `service_lawyer_actions` | `problem_lawyer_actions` |
-| Problems | — | `service_problems_block` | — |
-| What to do | — | `service_must_do` | `problem_must_do` |
-| What not to do | — | `service_must_not_do` | `problem_must_not_do` |
+| Block | Practice | Service | Problem | Intent |
+| --- | --- | --- | --- | --- |
+| Services | `practice_services_block` | — | — | — |
+| Actions | `practice_actions` | `service_lawyer_actions` | `problem_lawyer_actions` | — |
+| Problems | — | `service_problems_block` | — | — |
+| What to do | — | `service_must_do` | `problem_must_do` | — |
+| What not to do | — | `service_must_not_do` | `problem_must_not_do` | — |
+| Price | `price` | `price` | `price` | new `price` slot |
 
-Only the header of each slot changes. Keep the section order, visibility, required/optional status,
-`variant` where present, item schemas and validation, item selection and ordering. The runtime
-`practice_services` and `service_problems` slots remain read-only and stay paired with their respective
-editable headers. Other sections and Intent pages are out of scope. The
+For the existing slots, only the header changes. Keep their section order, visibility,
+required/optional status, `variant` where present, item schemas and validation, item selection and
+ordering. The intent `price` slot must be added; its proposed section position is immediately before
+FAQ, without reordering existing sections. It is visible from the first intent publication and uses
+the same non-disableable Price visibility, item schema and controls as the other page-owned Price
+slots. The runtime `practice_services` and `service_problems` slots remain read-only
+and stay paired with their respective
+editable headers. The Price extension is scoped by **page type plus slot key**, not by the shared
+`global_price` section type: the global Price editor and Home Price are unchanged. The distinct
+`*_price_text` and `intent_intro_text` sections are unchanged. Other sections are out of scope. The
 [first-screen Intro contract](service-hierarchy-intro-specification-2026-11-24.md) is unchanged.
 
 ## 2. Fields and display
@@ -56,6 +65,15 @@ Example: `title = "Що робити"`, `accentTitle = "після відмов�
   values when changing a different field. There is no cross-locale or cross-node fallback.
 - Treat all four fields as translatable text in existing CMS translation workflows. Validate the
   localized result with the same limits, without clipping or inventing a missing heading part.
+- For Price on Practice, Service and Problem pages, keep the current price-source chain: a national
+  page inherits `global_price` in the same locale; a regional page inherits the assembled Price of
+  its national page in that locale. The new intent Price follows the same rule: a national intent
+  inherits `global_price` in its locale, and a regional intent inherits the assembled Price of its
+  own national intent in that locale. It does **not** inherit Price from the intent's linked source
+  practice, service or problem. Inherited price items retain their existing inherit/override/append
+  behavior; neither the item data nor its validation is changed. Thus a new national intent with no
+  item override initially resolves the full published global price list for its locale, not an
+  intent-specific subset. Editors may explicitly override its items under the existing Price rules.
 
 ## 4. Transition and compatibility
 
@@ -78,16 +96,34 @@ Example: `title = "Що робити"`, `accentTitle = "після відмов�
 - Before enforcing the new rules, run a read-only inventory by slot and locale for effective headings
   over 40, projected descriptions over 160, and legacy accents that need manual review. The inventory
   is for planning corrections, not updating records.
+- For page-owned Price, legacy `title` remains the ordinary H2 part, legacy `accentText` projects to
+  `accentTitle`, and legacy `description` projects to `greyText`; `smallPinkText` starts empty. This is
+  a read projection, not a rewrite of global Price, stored versions or published snapshots. Preserve
+  an accent already highlighted inside a legacy `title` rather than duplicating or moving it. New
+  field-level composition projects `accentText` → `accentTitle` and `description` → `greyText` with
+  each existing inherit/override choice preserved. Do not materialize sparse inherited values. New
+  explicit saves use the four common text fields and the server-owned `parts_v1` format marker while
+  keeping the existing price-item and composition rules; inherited items are not copied locally. A
+  deliberate empty `accentTitle` must not fall back to legacy `accentText`. Existing regional Price
+  heading overrides must remain visible for review in history and old snapshots; conversion must not
+  silently discard them or change a published heading. Require an explicit editorial review before
+  replacing such an override with the inherited heading. The new regional editor follows the common
+  inherited, read-only heading rule after that transition.
 
 ## 5. Implementation handoff and acceptance
 
 - **CMS-back:** expose the common schema and combined heading rule, including field metadata in the
-  editor; apply inheritance, translation, validation and legacy projection consistently to the nine slots.
+  editor; apply inheritance, translation, validation and legacy projection consistently to the nine
+  original slots and the three existing page-owned Price placements. Add `price` to Intent with the
+  global/national source chain above. Do not apply the Price header rule to the global or Home Price
+  merely because those share the `global_price` section type.
 - **CMS-front:** expose the four plain-text inputs, a shared H2 count and individual auxiliary counts;
   show errors without losing input. Use the existing regional controls and make it clear that
-  either heading part may be used alone.
-- **Site-front and preview:** render the shared header consistently for the nine slots, preserving existing
-  list components and legacy rendering. Do not change the first-screen Intro or unrelated headings.
+  either heading part may be used alone. Keep the Price items editor and its inheritance modes intact.
+- **Site-front and preview:** render the shared header consistently for all thirteen placements,
+  preserving existing lists and legacy rendering. Distinguish the explicit new Price heading format
+  from old `accentText`/`description` snapshots; do not infer the new format from truthy fallback.
+  Do not change the first-screen Intro or unrelated headings.
 
 Verify with fixtures or test drafts:
 
@@ -100,5 +136,13 @@ Verify with fixtures or test drafts:
    or reordered when opening or saving another field. Check old rich `lead`, an over-limit description
    and an explicitly cleared new description. Confirm the old public data and the original versions
    have not changed.
-4. Compare before/after for all nine slots: the same item data, ordering and visibility; when only
-   `accentTitle` is set, the H2 is present, pink and linked from the existing section anchor.
+4. Compare before/after for all thirteen placements: the same item data, ordering and visibility for
+   existing slots; when only `accentTitle` is set, the H2 is present, pink and linked from the existing
+   section anchor.
+5. For Price on Practice, Service and Problem pages, check all four header fields and the unchanged
+   price-item validation in UA/RU/EN. Verify global → national → regional inheritance without
+   materializing inherited values. Check an old embedded accent, old regional heading overrides,
+   explicit empty new `accentTitle`, preview and old published snapshots. On Intent, verify the new
+   Price before FAQ, national inheritance from localized global Price and regional inheritance from
+   its national intent, including an intent linked to a practice collection with no Price of its own.
+   No source-page Price fallback, migration or mass republication is part of this extension.
