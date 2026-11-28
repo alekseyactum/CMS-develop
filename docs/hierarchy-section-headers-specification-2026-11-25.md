@@ -112,6 +112,9 @@ Example: `title = "Що робити"`, `accentTitle = "після відмов�
 
 ## 5. Implementation handoff and acceptance
 
+- **Implementation sequence (agreed 2026-11-28):** prepare the new Intent Price in the CMS-back
+  schema and editor now. Intent-page publication is not currently supported by CMS-back and will
+  be implemented as a separate task; this phase must not enable it implicitly.
 - **CMS-back:** expose the common schema and combined heading rule, including field metadata in the
   editor; apply inheritance, translation, validation and legacy projection consistently to the nine
   original slots and the three existing page-owned Price placements. Add `price` to Intent with the
