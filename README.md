@@ -55,6 +55,8 @@ repositories.
   (specification only; implementation not started by this update),
   [the designer task and required sketch states](docs/editorial-publication-designer-task-2026-11-15.md),
   [editorial architecture](docs/editorial-content-architecture-2026-06-19.md),
+  [public catalogs: server-side Blog/Cases, snapshot-based Media, search and pagination](docs/public-editorial-catalogs-specification-2026-12-01.md)
+  (approved 2026-12-01; supersedes older public catalog rules, not CMS list behavior),
   [CMS publication search and filters](docs/cms-publication-search-and-filter-specification-2026-10-19.md),
   [article import](docs/article-import-specification-2026-10-16.md),
   [media import](docs/media-import-specification-2026-11-06.md).
