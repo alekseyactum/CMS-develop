@@ -854,6 +854,11 @@ Implementation note, 2026-06-04/09: service-tree page schemas were aligned with 
 runtime/public payload metadata from route/page context. `practice_collection_page` keeps only an editable
 `practice_collection_intro` hero slot and a runtime `practice_collection` tree; it does not include the
 standard service-hierarchy lead form in the first design slice.
+
+Approved follow-up, 2026-12-02: the [«Усі послуги» catalogue FAQ](practice-catalog-faq-intent-links-specification-2026-12-02.md)
+adds an optional editable slot before automatic `intent_navigation` on national and regional collection
+pages. It is separate from `practice_collection_intro` and the runtime catalogue tree.
+
 Implementation note, 2026-06-25: for service hierarchy pages
 (`practice_collection_page`, `practice_page`, `service_page`, `problem_page`), breadcrumbs are assembled by
 the backend during page payload assembly. Labels use `menuTitle ?? publicName ?? sourceName`; the source
