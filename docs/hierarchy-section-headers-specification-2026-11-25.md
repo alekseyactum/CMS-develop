@@ -27,6 +27,8 @@ editable headers. The Price extension is scoped by **page type plus slot key**, 
 `global_price` section type: the global Price editor and Home Price are unchanged. The distinct
 `*_price_text` and `intent_intro_text` sections are unchanged. Other sections are out of scope. The
 [first-screen Intro contract](service-hierarchy-intro-specification-2026-11-24.md) is unchanged.
+The later [unified FAQ specification](faq-section-unification-specification-2026-12-03.md) reuses this
+header on existing non-Blog FAQs without changing their item list to the Price contract.
 
 ## 2. Fields and display
 

@@ -348,8 +348,10 @@ become orphaned.
 Contextual typed links inside individual FAQ answers are not part of V1. The first implementation contains
 only the mandatory runtime navigation block. The approved follow-up
 [FAQ for the «Усі послуги» catalogue](practice-catalog-faq-intent-links-specification-2026-12-02.md)
-adds an optional typed intent-family selection per item only to the national and regional collection
-pages. It keeps automatic navigation independent and does not expand the scope of V1 for other page types.
+adds an optional typed intent-family selection per item to the national and regional collection
+pages. The later [unified FAQ specification](faq-section-unification-specification-2026-12-03.md)
+extends this optional selection to practice, service and problem FAQs. These follow-ups keep
+automatic navigation independent and do not expand the V1 intent publication scope.
 
 A future version may add structured references such as:
 
@@ -788,8 +790,8 @@ Clients must not infer these states from missing URLs, empty arrays, or generic 
 - a separate intent-only page editor or publication engine;
 - automatically placing every intent page in the primary public navigation tree;
 - editor-managed source/intent URLs or general typed per-FAQ-answer links in V1; the later
-  [catalogue FAQ extension](practice-catalog-faq-intent-links-specification-2026-12-02.md) is scoped to
-  `practice_collection_page` only.
+  [unified FAQ extension](faq-section-unification-specification-2026-12-03.md) allows only typed
+  references to intent families of the matching catalogue, practice, service or problem node.
 
 ## Runtime Slot Keys
 
