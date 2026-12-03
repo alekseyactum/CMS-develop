@@ -50,6 +50,7 @@ Public visual rendering is still a frontend task.
    - Advisory structured section.
    - Fields: `title`, optional `accentTitle`, optional `lead`, optional `variant`, required `items`.
    - Default `variant`: `card_grid`.
+   - Items follow the [shared Actions validation](practice-page-structure-2026-06-13.md#7-practice_actions).
 
 7. `service_accent_text_2`
    - Optional, default enabled.
@@ -57,7 +58,7 @@ Public visual rendering is still a frontend task.
 
 8. `service_must_not_do`
    - Optional, default enabled.
-   - Same field contract as `service_lawyer_actions`.
+   - Same top-level fields as `service_lawyer_actions`, but retains its own item validation.
 
 9. `service_accent_text_3`
    - Optional, default enabled.
@@ -65,7 +66,7 @@ Public visual rendering is still a frontend task.
 
 10. `service_must_do`
     - Optional, default enabled.
-    - Same field contract as `service_lawyer_actions`.
+    - Same top-level fields as `service_lawyer_actions`, but retains its own item validation.
 
 11. `service_team_cta`
     - Optional, default enabled.
@@ -130,8 +131,10 @@ Public visual rendering is still a frontend task.
 ## Validation Notes
 
 - Empty enabled advisory `items` lists are validation errors.
-- Advisory item count target is 2-8; outside this range is a warning.
-- Long section titles, accent titles, leads, item titles, and item descriptions produce warnings.
+- In `service_lawyer_actions`, more than 8 items, an item title over 60 characters or an item
+  description over 160 characters are errors. One item is a warning.
+- The 2-8 recommendation and existing item-length warnings remain for `service_must_do` and
+  `service_must_not_do`. Section header validation is separate and unchanged by the item limits.
 - `service_problems` empty list is a blocker.
 - `service_cases` may be empty for now by design.
 

@@ -194,13 +194,17 @@ now a standalone read-only runtime slot with a backend-owned localized title, as
   - `description` / `lead` optional rich text/plain text.
   - `items[]` required when enabled.
 - Item fields:
-  - `title` required.
-  - `description` optional.
-- Validation:
-  - enabled section with empty item list is an error;
-  - target item count is 2-8;
-  - empty item title is an error;
-  - overlong title/description/item text is a warning.
+  - `title`: required plain text, at most **60 characters**. Whitespace-only or overlong titles are errors.
+  - `description`: optional plain or supported rich text, at most **160 characters** of displayed text.
+    Exceeding the limit is an error. Formatting metadata does not count.
+- Item validation (2026-12-03): an enabled section has at most **8 items**; 9 or more and an empty
+  list are errors. One item is valid with a warning. Count Unicode code points after trimming the
+  edges; for rich descriptions count line breaks between paragraphs and list entries.
+- The same rules apply to `service_lawyer_actions` and `problem_lawyer_actions`, including regional
+  pages and all locales. Check the resolved items on publication. These limits do not apply to
+  section headers or to `*_must_do` and `*_must_not_do`.
+- Errors block saving an enabled section or publishing it; text is not truncated. Existing public
+  snapshots are not changed or republished by this policy update.
 
 ### 8. `practice_team_cta`
 

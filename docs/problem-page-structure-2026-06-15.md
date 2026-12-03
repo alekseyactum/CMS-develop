@@ -48,7 +48,7 @@ slice. Public visual rendering is still a frontend task.
 
 8. `problem_lawyer_actions`
    - Optional, default enabled.
-   - Same fields as `problem_must_do`.
+   - Same top-level fields as `problem_must_do`, with [shared Actions item validation](practice-page-structure-2026-06-13.md#7-practice_actions).
 
 9. `problem_team_cta`
    - Optional, default enabled.
@@ -105,8 +105,10 @@ slice. Public visual rendering is still a frontend task.
 ## Validation Notes
 
 - Empty enabled advisory `items` lists are validation errors.
-- Advisory item count target is 2-8; outside this range is a warning.
-- Long section titles, leads, item titles, and item descriptions produce warnings.
+- In `problem_lawyer_actions`, more than 8 items, an item title over 60 characters or an item
+  description over 160 characters are errors. One item is a warning.
+- The 2-8 recommendation and existing item-length warnings remain for `problem_must_do` and
+  `problem_must_not_do`. Section header validation is separate and unchanged by the item limits.
 - `problem_cases` may be empty for now by design.
 
 ## Frontend Notes

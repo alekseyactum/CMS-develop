@@ -862,7 +862,8 @@ content into three fixed optional slots (`practice_intro_text`, `practice_review
 `practice_price_text`); add an
 optional composite `practice_related_legal_block` + runtime `practice_related_legal` for rows where
 `show_on_site=true`, `legal_cond=true`, and `service_cond=false`; and tighten `practice_actions` into an
-enabled-by-default list section with 2-8 action items. Regional `seo`, `practice_intro`, block text, and
+enabled-by-default list section. The [shared Actions validation](practice-page-structure-2026-06-13.md#7-practice_actions)
+allows up to eight items; one item is a warning. Regional `seo`, `practice_intro`, block text, and
 optional text/actions sections should inherit from the base page by default and become stale/requires-review
 when the base source changes, but page publish should remain possible when no critical validation/runtime
 blockers remain.
