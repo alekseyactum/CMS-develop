@@ -257,6 +257,10 @@ an automatic change to existing published snapshots. Without an explicit item ov
 intent resolves the full published global price list of its locale. The Price item rules remain
 unchanged.
 
+The [Benefits specification](benefits-section-specification-2026-12-04.md) adds an optional slot,
+off by default, immediately before Price. Regional intents inherit the card list from their own
+same-language national intent. This does not launch intent publication.
+
 The agreed [unified Intro contract](service-hierarchy-intro-specification-2026-11-24.md) specifies the
 four fields, validation, transition and site rendering for `intent_intro`. It remains page-owned
 for every variant. The separate `intent_intro_text` section is unchanged.

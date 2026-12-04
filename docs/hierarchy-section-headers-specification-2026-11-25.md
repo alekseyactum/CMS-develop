@@ -29,6 +29,8 @@ editable headers. The Price extension is scoped by **page type plus slot key**, 
 [first-screen Intro contract](service-hierarchy-intro-specification-2026-11-24.md) is unchanged.
 The later [unified FAQ specification](faq-section-unification-specification-2026-12-03.md) reuses this
 header on existing non-Blog FAQs without changing their item list to the Price contract.
+The [Benefits specification](benefits-section-specification-2026-12-04.md) also reuses this header, with
+its own card list and visibility rules.
 
 ## 2. Fields and display
 
