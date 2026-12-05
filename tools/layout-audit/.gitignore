@@ -1,0 +1,5 @@
+artifacts/
+baselines/
+profiles/
+node_modules/
+*.auth.json

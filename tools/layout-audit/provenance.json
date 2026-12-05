@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "approvedOn": "2026-12-05",
+  "reference": {
+    "repository": "https://github.com/re-actum/story-erp.git",
+    "commit": "8285ddb5803c07341d96161dc38a50fb89aece44",
+    "url": "https://story-erp-865011807785.europe-central2.run.app",
+    "cloudRevision": "story-erp-00122-qwk",
+    "revisionCreatedAt": "2026-12-05T11:21:54.318025Z",
+    "imageDigest": "sha256:60a0cef658606e5e2e3441687dcbba649252b83b5431435dcad1d42260429537",
+    "buildId": "bbdffc6e-b642-49bc-bde6-e8d9b7454e55",
+    "buildSourceVerified": true,
+    "artifactDownloaded": false
+  },
+  "target": {
+    "repository": "https://github.com/re-actum/site-front.git",
+    "commit": "4401bd4ae5ee29b3792105c64ab25036be6d8d74",
+    "environment": "release",
+    "url": "https://site-front-release-2ubpwinuqq-lm.a.run.app",
+    "cloudRevision": "site-front-release-00063-jst",
+    "revisionCreatedAt": "2026-12-04T15:21:37.030725Z",
+    "imageDigest": "sha256:f31eb52e2c93eca645d9e6ae0e49d5d8254682dfb8290867705d871abe637b1b",
+    "buildId": "f3d821e3-94e1-4bd3-b826-f001c099615b"
+  },
+  "policy": "Never replace these revisions or calibration after failure. Reverify service traffic before and after each deployed run. Git commit of baseline is independent of target."
+}

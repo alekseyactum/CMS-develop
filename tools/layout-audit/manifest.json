@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "home header, menus and footer; release public page; preview and isolated production host declared separately",
+  "viewports": [320, 375, 744, 1024, 1440, 1920],
+  "breakpointWidths": [359, 360, 361, 743, 745, 1023, 1025, 1439, 1441, 1599, 1600, 1601, 1919, 1921],
+  "height": 1080,
+  "deviceScaleFactor": 1,
+  "browsers": ["chromium", "firefox", "webkit"],
+  "locales": ["uk", "ru", "en"],
+  "timezoneId": "Europe/Kiev",
+  "calibrationRepeats": 5,
+  "calibrationPolicy": { "maxChannelNoise": 0, "maxNoisyPixels": 0, "automaticRelaxation": false },
+  "performance": { "runs": 5, "confirmationRuns": 5, "warmupCycles": 5, "cycles": 30, "checkpoints": [0, 10, 20, 30], "profiles": ["native", "cpu4x-network1.6Mbps-rtt150ms"], "modes": ["cold", "warm"], "absoluteMemoryBudget": null },
+  "surfaces": [
+    {
+      "id": "header",
+      "source": "components/header/Header.jsx",
+      "referenceSelector": ".site-header",
+      "targetSelector": "#site-content > header",
+      "stories": { "320": "site-vadym-header--mobile-320", "375": "site-vadym-header--mobile-375", "744": "site-vadym-header--tablet-744", "1440": "site-vadym-header--desktop-1440", "1920": "site-vadym-header--desktop-1920" },
+      "states": ["default", "services-open", "about-open", "locale-open", "navigation-focus", "navigation-hover", "mobile-root", "mobile-practice", "mobile-service", "mobile-back", "sticky", "sticky-services"],
+      "referenceElements": { "root": { "selector": ":scope" }, "logo": { "selector": ".site-header__logo" }, "nav": { "selector": ".site-header__nav" }, "homeLink": { "selector": ".site-header__nav a", "text": "ГОЛОВНА" }, "services": { "selector": ".site-header__nav-trigger", "text": "ПОСЛУГИ" } },
+      "targetElements": { "root": { "selector": ":scope" }, "logo": { "selector": "img[src='/images/header/actum-logo.svg']" }, "nav": { "selector": "nav[data-section-nav-anchor]" }, "homeLink": { "selector": "nav a", "text": "ГОЛОВНА" }, "services": { "selector": "nav [aria-controls]", "text": "ПОСЛУГИ" } }
+    },
+    {
+      "id": "footer",
+      "source": "components/footer/Footer.tsx",
+      "referenceSelector": ".site-footer",
+      "targetSelector": "#site-content > footer",
+      "stories": { "320": "site-vadym-footer--mobile-320", "375": "site-vadym-footer--mobile-375", "744": "site-vadym-footer--tablet-744", "1440": "site-vadym-footer--desktop-1440", "1920": "site-vadym-footer--desktop-1920" },
+      "states": ["default", "phone-hover", "phone-focus", "phone-revealed", "phone-revealed-hover", "social-hover", "social-focus", "link-focus"],
+      "referenceElements": { "root": { "selector": ":scope" }, "heading": { "selector": "h2" }, "phone": { "selector": "button", "text": "ПОКАЗАТИ НОМЕР" }, "telegram": { "selector": "a[aria-label='Telegram']" } },
+      "targetElements": { "root": { "selector": ":scope" }, "heading": { "selector": "h2" }, "phone": { "selector": "button", "text": "ПОКАЗАТИ НОМЕР" }, "telegram": { "selector": "a[aria-label='Telegram']" } }
+    }
+  ],
+  "explicitCoverageGaps": [
+    "Reference locale is Ukrainian only; RU/EN get invariants, never invented translated pixel baselines.",
+    "Reference stories fix five widths; 1024 and near-breakpoint widths get target invariants, not interpolated standards.",
+    "Live SSR CMS content may differ from story fixture. Whole-surface pixel and geometry conformity require exact matched data; no DOM rewriting or hiding text.",
+    "Authorized preview and isolated production component host require separate endpoints/fixtures; never replaced with a public-page pass.",
+    "Absolute memory budgets and accepted heap baseline are not approved."
+  ]
+}

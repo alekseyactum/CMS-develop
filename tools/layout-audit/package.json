@@ -1,0 +1,8 @@
+{
+  "name": "actum-layout-audit",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test --test-concurrency=1 test architecture.test.mjs" },
+  "engines": { "node": ">=20" },
+  "description": "Read-only, independent Storybook conformity audit. Dependencies are resolved from an explicit existing modules directory."
+}
