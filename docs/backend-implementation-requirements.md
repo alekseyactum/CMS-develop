@@ -903,6 +903,13 @@ a hard publish blocker; publishing the regional page accepts the current resolve
 clears the accepted stale marker. Freshly bootstrapped regional pages keep the same dependency at creation
 time.
 
+Amendment, 2026-12-06: [published inheritance refresh](published-inheritance-refresh-specification-2026-12-06.md)
+defines the target automatic propagation of published source changes for all inherited fields/page types,
+including regional `seo` and `practice_collection_intro`. It uses the consumer's published composition,
+preserves drafts and local overrides, and does not automatically accept working inheritance review.
+The historical manual-publish behavior above is not a requirement to republish every consumer manually.
+This amendment is specification only, not evidence of implementation or runtime activation.
+
 Implementation note, 2026-06-13: page-owned inherited section draft saves may include `composition`.
 Backend persists the local draft version and binding `composition_json` together, validates the section and
 field strategies against the registered page schema, and leaves `draft_stale` unchanged. This makes

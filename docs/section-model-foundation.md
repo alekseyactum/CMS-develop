@@ -332,6 +332,13 @@ itself.
 No separate composition-history model is required for the first release. General actor/date operation
 audit remains required.
 
+Amendment, 2026-12-06: [published inheritance refresh](published-inheritance-refresh-specification-2026-12-06.md)
+requires immutable private evidence of the composition and local contribution used for a published
+consumer. Current authoring bindings cannot substitute for that evidence. This does not expose full
+composition in the public payload or require versioning every working-form setting. Existing snapshots
+with insufficient historical evidence must report a blocker rather than assume the current composition.
+This is a specification requirement, not a claim that the capture format has already been implemented.
+
 ## Global And Price Sections
 
 Global sections must be separated by behavior, not by a new ownership scope. `global_owned` covers both

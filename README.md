@@ -70,6 +70,8 @@ repositories.
   [roles and scoped publication](docs/cms-roles-and-scoped-publication-specification-2026-10-18.md),
   [page editor scope by practice, service and page](docs/cms-page-editor-access-scope-2026-11-25.md),
   [stale-page refresh](docs/stale-page-refresh-contract-2026-10-12.md),
+  [published inheritance refresh for all page types and fields](docs/published-inheritance-refresh-specification-2026-12-06.md)
+  (specification only; no implementation or activation),
   [runtime and global section indicators](docs/runtime-global-section-indicators-2026-09-18.md).
 - Public site caching: [agreed Next.js/CDN policy, invalidation, rollout and implementation tasks](docs/public-site-cache-specification-2026-11-17.md)
   (preparation only; cache activation requires a separate decision).
