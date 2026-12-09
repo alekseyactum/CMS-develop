@@ -1,5 +1,13 @@
 # Exact Lawyer Qualification Selection - Agreed 2026-10-24
 
+## Regional Coverage Amendment 2026-12-09
+
+The [additional lawyer regions specification](lawyer-additional-regions-specification-2026-12-09.md)
+defines a future regional top-up for Team CTA and Lawyers and separate rules for Cases and Reviews.
+It amends the older regional eligibility and no-fallback wording below only for the named regional
+consumers. Exact topic, score and the respective card eligibility rules still apply. This amendment
+is a specification, not evidence of implementation or deployment.
+
 ## Directory Amendment 2026-11-13
 
 For the public lawyers directory only, the later

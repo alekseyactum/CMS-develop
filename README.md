@@ -44,6 +44,7 @@ repositories.
   [unified headers for service-hierarchy sections](docs/hierarchy-section-headers-specification-2026-11-25.md).
 - Lawyers, offices and reviews: [lawyer profile pages](docs/lawyer-page-structure-2026-06-18.md),
   [exact lawyer qualification selection](docs/lawyer-exact-qualification-selection-2026-10-24.md),
+  [additional lawyer regions and regional selections](docs/lawyer-additional-regions-specification-2026-12-09.md),
   [lawyer directory practice/service selection and frontend shuffle](docs/lawyers-directory-service-selection-specification-2026-11-13.md),
   [office map placeholders and Google launch limits](docs/office-map-placeholders-and-google-budget-specification-2026-11-11.md),
   [reference data and public read models](docs/reference-data-and-runtime-model.md).
