@@ -40,8 +40,9 @@ repositories.
   [hierarchy amendments](docs/service-hierarchy-page-amendments-2026-06-28.md),
   [optional problem pages](docs/problem-optional-pages-2026-09-17.md),
   [intent page families](docs/intent-page-family-requirements-2026-07-30.md),
-  [unified first-screen Intro for all four page types](docs/service-hierarchy-intro-specification-2026-11-24.md), and
-  [unified headers for service-hierarchy sections](docs/hierarchy-section-headers-specification-2026-11-25.md).
+  [unified first-screen Intro for all four page types](docs/service-hierarchy-intro-specification-2026-11-24.md),
+  [unified headers for service-hierarchy sections](docs/hierarchy-section-headers-specification-2026-11-25.md), and
+  [regional wording in practice sections and the “All services” catalog H1](docs/practice-visible-text-regionalization-specification-2026-12-10.md).
 - Lawyers, offices and reviews: [lawyer profile pages](docs/lawyer-page-structure-2026-06-18.md),
   [exact lawyer qualification selection](docs/lawyer-exact-qualification-selection-2026-10-24.md),
   [additional lawyer regions and regional selections](docs/lawyer-additional-regions-specification-2026-12-09.md),
