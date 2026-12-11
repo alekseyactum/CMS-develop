@@ -65,7 +65,8 @@ repositories.
 - Routing, SEO and locales: [redirects](docs/redirects-specification-2026-09-13.md),
   [JSON-LD architecture](docs/json-ld-architecture-2026-07-27.md) and
   [implementation requirements](docs/json-ld-implementation-requirements-2026-08-03.md),
-  [Ukrainian-source translation](docs/cms-uk-source-translation-specification-2026-11-03.md).
+  [Ukrainian-source translation](docs/cms-uk-source-translation-specification-2026-11-03.md)
+  and [independent RU/EN section texts: modes, bulk changes and in-flight protection](docs/independent-section-translation-mode-specification-2026-12-11.md).
 - CMS authoring and publishing: [backend requirements](docs/backend-implementation-requirements.md),
   [section model](docs/section-model-foundation.md),
   [section authoring and versioning](docs/section-authoring-versioning-contract-2026-10-04.md),
