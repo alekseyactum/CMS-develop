@@ -37,6 +37,7 @@ repositories.
 - Service hierarchy: [practices](docs/practice-page-structure-2026-06-13.md),
   [services](docs/service-page-structure-2026-06-16.md),
   [problems](docs/problem-page-structure-2026-06-15.md),
+  [UA content and regionalization standard for authors and CMS editors](docs/service-hierarchy-content-standard-ua-v1.md),
   [hierarchy amendments](docs/service-hierarchy-page-amendments-2026-06-28.md),
   [optional problem pages](docs/problem-optional-pages-2026-09-17.md),
   [intent page families](docs/intent-page-family-requirements-2026-07-30.md),
