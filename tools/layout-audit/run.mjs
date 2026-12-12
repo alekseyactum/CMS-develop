@@ -14,6 +14,7 @@ import { browserTimezone } from './lib/runtime.mjs';
 import { resolveSelection } from './lib/selection.mjs';
 import { createVisualNavigator } from './lib/navigation.mjs';
 import { createInvariantEvidenceCache, invariantOverflow } from './lib/invariants.mjs';
+import { wholeSectionResults } from './lib/section-reuse-rules.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const options = args();
@@ -249,7 +250,15 @@ try {
 finally {
   if(context)await context.close();
   if(launchedEngine)await launchedEngine.close();
-  try { const architecture=JSON.parse(await readFile(options.architecture ?? 'outputs/layout-audit-2026-12-05/architecture.json')); if(architecture.revision!==provenance.target.commit)throw new Error('Revision mismatch'); report.architecture=architecture; report.results.push(...(architecture.findings ?? []).map((r,i)=>({...r,id:`architecture/${r.rule}/${i}`,reason:`${r.file}:${r.line} ${r.consequence ?? ''}`}))); report.results.push({id:'architecture/summary',status:architecture.status,artifact:'architecture.json'}); await save('architecture.json',architecture); }catch{unchecked('architecture','No matching source-audit report loaded');}
+  try {
+    const architecture=JSON.parse(await readFile(options.architecture ?? 'outputs/layout-audit-2026-12-05/architecture.json'));
+    if(architecture.revision!==provenance.target.commit || architecture.scopeMode==='section-reuse-only')throw new Error('Expected a full report at the target revision');
+    report.architecture=architecture;
+    report.results.push(...(architecture.findings ?? []).filter(r=>r.rule!=='whole_section_reuse').map((r,i)=>({...r,id:`architecture/${r.rule}/${i}`,reason:r.consequence ?? r.message ?? r.reason})));
+    report.results.push({id:'architecture/summary',status:architecture.status,artifact:'architecture.json'});
+    await save('architecture.json',architecture);
+  }catch{unchecked('architecture','No matching full source-audit report loaded');}
+  report.results.push(...wholeSectionResults(report.architecture?.findings));
   report.finishedAt=new Date().toISOString();
   await writeReport(output,report);
   console.log(JSON.stringify({output,summary:report.summary,captures:report.captures.length}));

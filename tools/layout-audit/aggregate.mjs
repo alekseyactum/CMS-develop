@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { args } from './lib/dependencies.mjs';
 import { aggregateResults } from './lib/metrics.mjs';
 import { reportSelection, selectionCoverageGaps, selectionMarkdown } from './lib/report.mjs';
+import { wholeSectionResults } from './lib/section-reuse-rules.mjs';
 
 const engines = ['chromium', 'firefox', 'webkit'];
 const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === 'object'
@@ -237,6 +238,13 @@ export function mergeRunReports(inputs, { outputDirectory = '.', performanceRepo
     if (run.supplemental) supplementalPerformance = { ...source, sourceEvidence: run.relative('performance.json'), sourceEvidenceAvailable: available('performance.json'), collection: run.performanceAssessment, scope: measurementScope };
     else runs.push(source);
     for (const original of run.report.results) {
+      if (original.rule === 'whole_section_reuse' || original.id?.startsWith('architecture/whole_section_reuse/')) {
+        // Browser rows are projections, not independent proofs of source reuse.
+        // Reject unsupported claims but keep the raw rows in originalResults.
+        const expected = wholeSectionResults(run.report.architecture?.findings).find(item => item.id === original.id);
+        if (!expected || expected.status !== original.status) throw new Error('Whole-section verdict does not match pinned architecture evidence.');
+        continue;
+      }
       const item = { ...original, originalId: original.id, id: `${run.namespace}/${original.id ?? original.rule}`, engine: run.engine, sourceReport: run.relative('report.json'), ...(run.supplemental ? { evidenceRole: 'supplemental-performance', performanceScope: measurementScope } : {}) };
       if (original.artifact) {
         item.declaredArtifact = run.relative(original.artifact);
@@ -309,6 +317,13 @@ export function mergeRunReports(inputs, { outputDirectory = '.', performanceRepo
       referenceAvailable: available(capture.reference), actualAvailable: available(capture.actual), evidenceAvailable: available(capture.evidence) });
     if (!run.qualified && !run.supplemental) results.push({ id: `suite/run-completion/${run.engine}`, status: 'not_checked', reason: 'Missing finished run, verified actual artifacts or matching passed before/after deployment pins.' });
   }
+  // Recreate the mandatory check from the source report even when reaggregating
+  // legacy browser outputs that did not emit the category. One source proof
+  // suffices for the same immutable revision, independent of engine count.
+  for (const check of wholeSectionResults(architecture?.findings)) results.push({
+    ...check, id: `shared/${check.id}`, engine: 'source-independent', sourceRevision: first.provenance.target.commit,
+    reportedBy: [...new Set(prepared.filter(run => run.report.architecture?.findings?.some(f => f.rule === check.rule && f.id === check.section)).map(run => run.engine))],
+  });
   for (const engine of first.manifest.browsers ?? engines) results.push({ id: `suite/browser-evidence/${engine}`, status: qualified.has(engine) ? 'passed' : 'not_checked',
     reason: qualified.has(engine) ? `Actual artifacts and before/after pins verified${focused ? ' within the focused selection only' : ''}; not a claim that all engine checks passed.` : 'No qualifying completed run for this required engine.' });
   for (const gap of selectionCoverageGaps(selection)) {
@@ -350,7 +365,8 @@ export function groupResults(report) {
     }
     if (!['violation', 'warning', 'recommendation'].includes(item.status)) continue;
     const match = /-(header|footer)-(\d+)-([^/]+)/.exec(item.originalId ?? item.id);
-    const surface = match?.[1] ?? (item.id.includes('architecture/') ? 'architecture' : 'page/resources');
+    const surface = item.rule === 'whole_section_reuse' ? `section-reuse/${item.section}`
+      : match?.[1] ?? (item.id.includes('architecture/') ? 'architecture' : 'page/resources');
     const detailList = item.differences?.length ? item.differences : [{ property: item.rule ?? item.originalId ?? item.id, expected: item.limit ?? null, actual: item.stats?.median ?? null }];
     for (const detail of detailList) {
       const property = detail.property ?? detail.kind ?? 'requirement';
@@ -379,6 +395,12 @@ export async function writeAggregate(output, report) {
     ...selectionMarkdown(report.selection, { performanceMeasured: report.supplementalPerformance?.collection?.usable === true }),
     `Производительность: ${report.performanceScope}`, '', '## Прогоны', '', '| Движок | Проверенных снимков | Завершённое доказательство | Отчёт |', '| --- | --- | --- | --- |'];
   for (const run of report.runs) lines.push(`| ${run.engine} | ${run.verifiedCaptures} | ${run.qualifiedEngineEvidence} | ${run.sourceReportAvailable ? link('JSON', run.sourceReport) : 'JSON не подтверждён'} · ${run.sourceMarkdownAvailable ? link('Читаемый отчёт', run.sourceMarkdown) : 'Markdown отсутствует'} |`);
+  const sectionChecks = report.results.filter(item => item.rule === 'whole_section_reuse');
+  if (sectionChecks.length) {
+    lines.push('', '## Переиспользование секции целиком', '', 'Это проверка пути рендера в исходном коде. Совпавшая карточка или визуальный снимок её не заменяют.', '',
+      '| Секция | Статус | Основание |', '| --- | --- | --- |');
+    for (const check of sectionChecks) lines.push(`| ${cell(check.section)} | ${cell(check.status)} | ${cell(check.reason)} |`);
+  }
   if (report.supplementalPerformance) {
     const run = report.supplementalPerformance;
     lines.push('', '### Отдельный performance-прогон Chromium', '',

@@ -4,6 +4,9 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkSectionReuse } from './lib/section-reuse.mjs';
+import { requiredSectionFindings, sectionReuseRules } from './lib/section-reuse-rules.mjs';
+import { checkRegistrations } from './lib/section-registrations.mjs';
 
 const SOURCE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
 const SCOPE = /^(?:components\/(?:header|footer|layout)\/|shared\/routes\/(?:publicPageRoute\.js|signedPreviewRoute\.jsx)$|app\/\((?:uk|ru|en)\)\/(?:en\/|ru\/)?page\.js$)/;
@@ -179,8 +182,11 @@ export function analyzeSources(ts, sources, { revision = 'fixture' } = {}) {
   };
 }
 
-export function auditRepository({ repo, revision, modulesDir }) {
+export function auditRepository({ repo, revision, modulesDir, sectionReuse }) {
   if (!/^[a-f0-9]{40}$/i.test(revision ?? '')) throw new Error('--revision must be an immutable 40-character commit SHA.');
+  const focused = sectionReuse !== undefined;
+  const rules = focused ? sectionReuseRules.filter(rule => rule.id === sectionReuse) : sectionReuseRules;
+  if (!rules.length) throw new Error(`Unknown section reuse rule: ${sectionReuse}`);
   const git = (...args) => execFileSync('git', ['-C', path.resolve(repo), ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   const resolved = git('rev-parse', '--verify', `${revision}^{commit}`).trim();
   if (resolved.toLowerCase() !== revision.toLowerCase()) throw new Error('Resolved revision differs from the requested commit.');
@@ -203,14 +209,25 @@ export function auditRepository({ repo, revision, modulesDir }) {
     sources[file] = blobs.subarray(offset, offset + size).toString('utf8');
     offset += size + 1;
   }
-  return analyzeSources(ts, sources, { revision: resolved });
+  const report = focused ? { schemaVersion: 'layout-audit.architecture.v1', revision: resolved,
+    parser: { name: 'typescript', version: ts.version }, findings: [], scope: '',
+    notCovered: ['Visual and behavioral equivalence', 'Other architecture rules'] }
+    : analyzeSources(ts, sources, { revision: resolved });
+  report.scopeMode = focused ? 'section-reuse-only' : 'full';
+  report.scope += `${focused ? '' : ' '}Whole-section renderer reuse: ${rules.map(rule => rule.id).join(', ')}.`;
+  const files = new Map(Object.entries(sources));
+  report.findings.push(...requiredSectionFindings(rules, checkRegistrations({ ts, files, rules, resolveImport,
+    findings: checkSectionReuse({ ts, files, rules }) })));
+  report.status = report.findings.some(item => item.status === 'violation') ? 'violation'
+    : report.findings.some(item => item.status === 'not_checked') ? 'not_checked' : 'passed';
+  return report;
 }
 
 function parseArgs(args) {
   const result = {};
   for (let index = 0; index < args.length; index += 2) {
     const key = args[index];
-    if (!['--repo', '--revision', '--modules-dir', '--output'].includes(key) || !args[index + 1] || args[index + 1].startsWith('--')) throw new Error('Usage: node architecture.mjs --repo PATH --revision SHA --output PATH [--modules-dir NODE_MODULES]');
+    if (!['--repo', '--revision', '--modules-dir', '--output', '--section-reuse'].includes(key) || !args[index + 1] || args[index + 1].startsWith('--')) throw new Error('Usage: node architecture.mjs --repo PATH --revision SHA --output PATH [--modules-dir NODE_MODULES] [--section-reuse lawyers]');
     result[key.slice(2).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())] = args[index + 1];
   }
   if (!result.repo || !result.revision || !result.output) throw new Error('--repo, --revision and --output are required.');
@@ -224,11 +241,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     let report;
     try { report = auditRepository(options); }
     catch (error) {
-      report = { schemaVersion: 'layout-audit.architecture.v1', revision: options.revision, status: 'not_checked', findings: [{ rule: 'audit_input', status: 'not_checked', message: String(error.message).split('\n')[0] }] };
+      const message = String(error.message).split('\n')[0];
+      const rules = options.sectionReuse ? sectionReuseRules.filter(rule => rule.id === options.sectionReuse) : sectionReuseRules;
+      report = { schemaVersion: 'layout-audit.architecture.v1', revision: options.revision, scopeMode: options.sectionReuse ? 'section-reuse-only' : 'full',
+        status: 'not_checked', findings: [{ rule: 'audit_input', status: 'not_checked', message }, ...requiredSectionFindings(rules, [], message)] };
     }
     await mkdir(path.dirname(path.resolve(options.output)), { recursive: true });
     await writeFile(options.output, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
-    process.stdout.write(`${JSON.stringify({ status: report.status, revision: report.revision, findings: report.findings.length })}\n`);
+    process.stdout.write(`${JSON.stringify({ status: report.status, revision: report.revision, findings: report.findings.length,
+      sectionReuse: report.findings.filter(item => item.rule === 'whole_section_reuse').map(({ id, status, message }) => ({ id, status, message })) })}\n`);
     process.exitCode = report.status === 'passed' ? 0 : report.status === 'violation' ? 1 : 2;
   } catch (error) {
     process.stderr.write(`${error.message}\n`);

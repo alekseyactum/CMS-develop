@@ -553,12 +553,33 @@ test('architecture deduplicates identical source evidence while preserving raw e
     entry.report.results.push({ id: 'architecture/boundary/0', status: 'violation', reason: 'Header.jsx:1 deep import' });
   }
   const report = mergeRunReports(entries);
-  const architecture = report.results.filter(item => item.id.startsWith('shared/architecture/'));
+  const architecture = report.results.filter(item => item.id === 'shared/architecture/boundary/0');
   assert.equal(architecture.length, 1); assert.deepEqual(architecture[0].reportedBy, ['chromium', 'firefox']);
   assert.ok(report.runs.every(run => run.originalResults.some(item => item.id === 'architecture/boundary/0')));
   assert.equal(report.summary.status, 'violation'); assert.equal(report.summary.incomplete, true);
   entries[1].report.architecture.findings[0].file = 'Other.jsx';
   assert.throws(() => mergeRunReports(entries), /Conflicting architecture/);
+});
+
+test('legacy green browser rows cannot stand in for whole-section evidence', () => {
+  const run = input('chromium');
+  const gap = mergeRunReports([run]).results.filter(item => item.rule === 'whole_section_reuse');
+  assert.equal(gap.length, 1);
+  assert.equal(gap[0].id, 'shared/architecture/whole_section_reuse/lawyers');
+  assert.equal(gap[0].status, 'not_checked'); assert.equal(gap[0].mandatory, true);
+  run.report.results.push({ id: 'architecture/whole_section_reuse/lawyers', status: 'passed' });
+  assert.throws(() => mergeRunReports([run]), /does not match pinned architecture/);
+});
+
+test('aggregate uses one pinned whole-section finding regardless of which engines projected it', () => {
+  const entries = ['chromium', 'firefox'].map(input);
+  const finding = { id: 'lawyers', rule: 'whole_section_reuse', status: 'violation', message: 'Split section owners.' };
+  for (const entry of entries) entry.report.architecture = { revision: entry.report.provenance.target.commit, findings: [finding] };
+  entries[1].report.results.push({ id: 'architecture/whole_section_reuse/lawyers', rule: 'whole_section_reuse', status: 'violation' });
+  const merged = mergeRunReports(entries);
+  const [item, ...rest] = merged.results.filter(row => row.rule === finding.rule);
+  assert.equal(rest.length, 0); assert.equal(item.status, 'violation'); assert.deepEqual(item.reportedBy, ['chromium', 'firefox']);
+  assert.equal(merged.summary.status, 'violation');
 });
 
 test('artifact links cannot escape their run or accept absolute paths', () => {
