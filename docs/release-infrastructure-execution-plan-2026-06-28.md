@@ -619,12 +619,13 @@ Checklist:
 - [ ] Confirm public go-live date/window.
 - [ ] Confirm old site rollback/fallback mechanism.
 - [ ] Confirm DNS or LB traffic switch plan.
-- [ ] Confirm the approved new-site canonical host is `https://actum.ua`.
-- [ ] Confirm permanent one-hop redirects for old paths and all agreed domain variants.
+- [ ] Confirm `https://actum.ua` as the canonical default and `https://actum.com.ua` as a serving mirror under the [canonical specification](canonical-management-specification-2026-12-06.md).
+- [ ] Confirm permanent one-hop redirects for approved legacy paths and host/protocol normalization, without redirecting active mirror pages just because their canonical differs.
 - [ ] Complete the HTTP verification report for every address of the approved migration map.
-- [ ] Confirm Search Console and sitemap plan.
+- [ ] Verify access and ownership in Search Console for both mirror domains; prepare the intended canonical sitemap and post-indexing checks under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md#4-google-search-console).
 - [ ] Confirm robots/noindex removal plan.
 - [ ] Confirm forms/integrations are working or explicitly disabled.
+- [ ] Accept the active GTM/GA4/Google Ads/Meta scenarios, consent, attribution and performance; verify Binotel number substitution and call delivery on both domains under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md).
 - [ ] Run final smoke before opening.
 - [ ] Open public access only after explicit approval.
 - [ ] Remove noindex only after explicit approval.
@@ -632,8 +633,8 @@ Checklist:
 
 Stop if:
 
-- public opening and `actum.ua` canonical migration are attempted without their explicit cutover
-  approval or before the agreed readiness checks pass;
+- either public mirror is opened, or indexing is enabled, without the corresponding explicit approval
+  or before the agreed readiness checks pass;
 - old site rollback path is unavailable;
 - critical content is missing;
 - no one owns post-launch monitoring.

@@ -1391,13 +1391,13 @@ Before indexing is enabled, the project must verify at least:
 - robots policy changes from blocking to public according to the go-live decision;
 - `X-Robots-Tag` noindex policy is removed where appropriate;
 - sitemap returns the intended published URLs;
-- canonical URLs point to `https://actum.com.ua`;
+- both mirrors declare the same published canonical as specified in the [canonical management specification](canonical-management-specification-2026-12-06.md); the default origin is `https://actum.ua`;
 - hreflang alternates are correct and only include published locale variants;
 - legacy redirect map is applied and representative old URLs are tested;
 - no redirect loops or unnecessary redirect chains exist;
 - release readiness cockpit has no go-live blockers;
 - critical media, OG, structured data, and SEO checks pass;
-- analytics and Search Console readiness are reviewed when available;
+- analytics, call tracking and Search Console meet the [public-launch measurement acceptance criteria](public-launch-measurement-specification-2026-12-13.md); ownership verification does not authorize opening or indexing;
 - application and content rollback paths are known.
 
 The indexing flag or runtime setting may be the technical mechanism for enabling indexing, but it is not
