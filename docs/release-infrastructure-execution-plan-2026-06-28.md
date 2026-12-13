@@ -625,11 +625,14 @@ Checklist:
 - [ ] Verify access and ownership in Search Console for both mirror domains; prepare the intended canonical sitemap and post-indexing checks under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md#4-google-search-console).
 - [ ] Confirm robots/noindex removal plan.
 - [ ] Confirm forms/integrations are working or explicitly disabled.
-- [ ] Accept the active GTM/GA4/Google Ads/Meta scenarios, consent, attribution and performance; verify Binotel number substitution and call delivery on both domains under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md).
+- [ ] Launch with async web GTM on the main thread, without Partytown. Verify active GTM/GA4/Google Ads/Meta scenarios, consent, attribution and performance under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md).
+- [ ] Load Binotel separately from web GTM. Verify number substitution, matching `tel:` links, working fallback numbers and call delivery on both domains.
 - [ ] Run final smoke before opening.
 - [ ] Open public access only after explicit approval.
 - [ ] Remove noindex only after explicit approval.
+- [ ] After opening, use persisted ERP leads to reconcile successful form events in GA4 and recorded Google Ads conversions. Check attribution and duplicate primary conversions; tag firing alone is not acceptance.
 - [ ] Monitor logs, indexing signals, and critical routes after launch.
+- [ ] Post-launch follow-up, not a launch gate: establish the baseline without Partytown, then run a separate pilot. Keep it only if it improves performance without harming measurement.
 
 Stop if:
 
