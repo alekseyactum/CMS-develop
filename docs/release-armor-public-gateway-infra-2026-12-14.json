@@ -1,0 +1,36 @@
+{
+  "kind": "offline-plan",
+  "apply": false,
+  "stage": "prepare-only",
+  "hostname": "actum.ua",
+  "cloudRunGateway": {
+    "name": "actum-public-gateway-release",
+    "region": "europe-central2",
+    "ingress": "internal-and-cloud-load-balancing",
+    "defaultUrlDisabled": true,
+    "authenticatedInvocationsOnly": true,
+    "maxConcurrency": 8,
+    "timeoutSeconds": 120,
+    "identity": {
+      "dedicatedServiceAccount": true,
+      "keys": false,
+      "upstreamAccessScope": "site-front-release IAP resource only",
+      "iapAuthentication": "metadata-oauth-access-token",
+      "optionalApprovedOidcAudience": "IAP_UPSTREAM_CLIENT_ID",
+      "requiredConfiguration": []
+    }
+  },
+  "candidateBackend": {
+    "name": "actum-public-gateway-release-backend",
+    "serverlessNeg": "actum-public-gateway-release-neg",
+    "cdnEnabled": false,
+    "edgePolicyFile": "release-armor-public-edge-candidate-2026-12-14.json",
+    "backendPolicyFile": "release-armor-public-waf-candidate-2026-12-14.json"
+  },
+  "cutover": {
+    "attachToLiveUrlMap": false,
+    "changeDns": false,
+    "allowAnonymous": false,
+    "indexingMode": "noindex"
+  }
+}

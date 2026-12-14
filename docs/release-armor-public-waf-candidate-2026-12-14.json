@@ -1,0 +1,40 @@
+{
+  "name": "actum-ua-public-waf-candidate",
+  "description": "Actum stage 1 candidate only: public noindex pilot backend policy, every security filter in Preview.",
+  "type": "CLOUD_ARMOR",
+  "rules": [
+    {
+      "priority": 100,
+      "action": "deny(403)",
+      "preview": true,
+      "description": "SQL injection signatures at sensitivity 1; observe only",
+      "match": { "expr": { "expression": "evaluatePreconfiguredWaf('sqli-v422-stable', {'sensitivity': 1})" } }
+    },
+    {
+      "priority": 110,
+      "action": "deny(403)",
+      "preview": true,
+      "description": "XSS signatures at sensitivity 1; observe only",
+      "match": { "expr": { "expression": "evaluatePreconfiguredWaf('xss-v422-stable', {'sensitivity': 1})" } }
+    },
+    {
+      "priority": 200,
+      "action": "throttle",
+      "preview": true,
+      "description": "Provisional form-only per-IP rate; validate against legitimate traffic before any enforcement",
+      "match": { "expr": { "expression": "request.method == 'POST' && request.path.matches('^/api/site-forms/(?:client|career|partnership)/submit$')" } },
+      "rateLimitOptions": {
+        "conformAction": "allow",
+        "exceedAction": "deny(429)",
+        "enforceOnKey": "IP",
+        "rateLimitThreshold": { "count": 30, "intervalSec": 60 }
+      }
+    },
+    {
+      "priority": 2147483647,
+      "action": "allow",
+      "description": "Default allow only after the separate public edge allowlist has passed",
+      "match": { "versionedExpr": "SRC_IPS_V1", "config": { "srcIpRanges": ["*"] } }
+    }
+  ]
+}

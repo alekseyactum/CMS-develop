@@ -1,0 +1,31 @@
+{
+  "name": "actum-ua-public-edge-candidate",
+  "description": "Actum stage 1 candidate only: public apex route boundary for a later noindex pilot. Do not attach to the closed release.",
+  "type": "CLOUD_ARMOR_EDGE",
+  "rules": [
+    {
+      "priority": 100,
+      "action": "deny(403)",
+      "description": "Keep preview query keys off the public entry",
+      "match": { "expr": { "expression": "request.query.urlDecode().matches('(?i)(?:^|[&;])(?:cmsPreview|previewid|previewPageId|previewToken)(?:=|[&;]|$)')" } }
+    },
+    {
+      "priority": 200,
+      "action": "allow",
+      "description": "Exact apex: public pages and approved read-only routes",
+      "match": { "expr": { "expression": "request.headers['host'] == 'actum.ua' && request.method.matches('^(?:GET|HEAD)$') && request.path.matches('^/(?:|ru/?|en/?|(?:(?:ru|en)/)?(?:about|career|contacts|license|sitemap)/?|(?:(?:ru|en)/)?(?:[a-z0-9-]+/)?services(?:/[a-z0-9-]+){0,3}/?|(?:(?:ru|en)/)?(?:blog|cases|lawyers|media)(?:/[a-z0-9-]+)?/?|media/[a-z0-9-]+/[A-Za-z0-9._~%+()-]+/?|(?:images|icons|_next/static)/[^?]+|_next/image|robots[.]txt|sitemap[.]xml|favicon(?:-96x96[.]png|[.]ico|[.]svg)|apple-touch-icon[.]png|manifest[.]webmanifest|web-app-manifest-(?:192x192|512x512)[.]png|api/site-forms/session)$')" } }
+    },
+    {
+      "priority": 210,
+      "action": "allow",
+      "description": "Exact apex: production form submits only; not integration-test or unrelated APIs",
+      "match": { "expr": { "expression": "request.headers['host'] == 'actum.ua' && request.method == 'POST' && request.path.matches('^/api/site-forms/(?:client|career|partnership)/submit$')" } }
+    },
+    {
+      "priority": 2147483647,
+      "action": "deny(403)",
+      "description": "Default deny: all other hosts, paths and methods",
+      "match": { "versionedExpr": "SRC_IPS_V1", "config": { "srcIpRanges": ["*"] } }
+    }
+  ]
+}
