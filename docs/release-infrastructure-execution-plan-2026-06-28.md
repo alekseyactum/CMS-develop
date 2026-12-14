@@ -621,7 +621,13 @@ Checklist:
 - [ ] Confirm DNS or LB traffic switch plan.
 - [ ] Confirm `https://actum.ua` as the canonical default and `https://actum.com.ua` as a serving mirror under the [canonical specification](canonical-management-specification-2026-12-06.md).
 - [ ] Confirm permanent one-hop redirects for approved legacy paths and host/protocol normalization, without redirecting active mirror pages just because their canonical differs.
-- [ ] Complete the HTTP verification report for every address of the approved migration map.
+- [ ] Before public opening (including the noindex pilot), inventory legacy URLs across the entire site,
+  including ad landing URLs. Verify admission on the closed contour against the planned URL map,
+  Cloud Armor and gateway. Use the [legacy redirect admission requirements](redirects-specification-2026-09-13.md#a1-допуск-старых-адресов-к-публичному-входу);
+  the family-practice list is a starting point, not the migration scope.
+- [ ] After each approved switch, repeat the complete HTTP verification matrix anonymously on the
+  real domains for that stage. Check expected status, final URL and language, `gclid` and UTM
+  retention, and no unexpected `403/404`, redirect chains, Google sign-in or `run.app`.
 - [ ] Verify access and ownership in Search Console for both mirror domains; prepare the intended canonical sitemap and post-indexing checks under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md#4-google-search-console).
 - [ ] Confirm robots/noindex removal plan.
 - [ ] Confirm forms/integrations are working or explicitly disabled.
@@ -639,6 +645,8 @@ Stop if:
 - either public mirror is opened, or indexing is enabled, without the corresponding explicit approval
   or before the agreed readiness checks pass;
 - old site rollback path is unavailable;
+- a required legacy URL is blocked before it reaches the redirect resolver, or the site's migration
+  verification matrix has not been completed for this stage;
 - critical content is missing;
 - no one owns post-launch monitoring.
 

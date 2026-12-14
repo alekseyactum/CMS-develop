@@ -116,6 +116,12 @@ public URL surface of `actum.com.ua`, including:
 
 The collected mapping must become an explicit migration artifact for the new CMS routing model.
 
+Before the first public opening, including a noindex pilot, every required legacy source URL for
+that stage must reach the redirect resolver through the planned load balancer URL map, Cloud Armor
+and gateway. This is a site-wide check, not a sample of one practice. Use the
+[legacy redirect admission requirements](redirects-specification-2026-09-13.md#a1-допуск-старых-адресов-к-публичному-входу)
+for the closed-contour check and the anonymous verification after the approved switch.
+
 Each legacy URL should resolve to one of these outcomes:
 
 - a direct redirect to the corresponding new `actum.ua` route;
@@ -1393,7 +1399,8 @@ Before indexing is enabled, the project must verify at least:
 - sitemap returns the intended published URLs;
 - both mirrors declare the same published canonical as specified in the [canonical management specification](canonical-management-specification-2026-12-06.md); the default origin is `https://actum.ua`;
 - hreflang alternates are correct and only include published locale variants;
-- legacy redirect map is applied and representative old URLs are tested;
+- legacy redirect map is applied and the complete legacy URL matrix for this stage has passed the
+  required closed-contour and post-switch public checks;
 - no redirect loops or unnecessary redirect chains exist;
 - release readiness cockpit has no go-live blockers;
 - critical media, OG, structured data, and SEO checks pass;
