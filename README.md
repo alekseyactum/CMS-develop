@@ -61,6 +61,8 @@ repositories.
   [public catalogs: server-side Blog/Cases, snapshot-based Media, search and pagination](docs/public-editorial-catalogs-specification-2026-12-01.md)
   (approved 2026-12-01; supersedes older public catalog rules, not CMS list behavior),
   [CMS publication search and filters](docs/cms-publication-search-and-filter-specification-2026-10-19.md),
+  [Ukrainian case publications from editorial packages and ERP](docs/case-publication-import-specification-2026-12-14.md)
+  ([pilot results](docs/case-publication-cms-first-pilot-2026-12-14.md)),
   [article import](docs/article-import-specification-2026-10-16.md),
   [media import](docs/media-import-specification-2026-11-06.md).
 - Routing, SEO and locales: [redirects](docs/redirects-specification-2026-09-13.md),
@@ -245,6 +247,12 @@ for the agreed import of legacy Ukrainian articles into release drafts: blog/cas
 content conversion, taxonomy, authors and reviewers, future URLs, redirects, error handling and
 acceptance. The [training report](docs/article-import-training-2026-10-15.md) records the two test
 imports, known limitations and their completed cleanup; the mass import remains a separate step.
+
+For a new editorial package of cases, start with the
+[case import specification](docs/case-publication-import-specification-2026-12-14.md)
+and the [read-only ERP query template](docs/case-publication-erp-check-2026-12-14.sql).
+The specification covers new pages, existing drafts, Ukrainian publication, ERP reconciliation
+and recovery after an interrupted import.
 
 See [`docs/media-import-specification-2026-11-06.md`](docs/media-import-specification-2026-11-06.md)
 for the agreed Media import: full text, per-item representation mode, embedded YouTube players,
