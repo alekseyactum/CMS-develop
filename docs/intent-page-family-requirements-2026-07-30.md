@@ -234,7 +234,7 @@ workbench/bootstrap behavior rather than a separate "intent translation" workflo
 
 Intent pages use ordinary CMS sections, validation, preview, snapshots, rollback, and repair.
 
-The initial structure is:
+The initial V1 structure, before the layout amendment below, is:
 
 1. SEO;
 2. intent intro;
@@ -262,13 +262,17 @@ off by default, immediately before Price. Regional intents inherit the card list
 same-language national intent. This does not launch intent publication.
 
 The agreed [unified Intro contract](service-hierarchy-intro-specification-2026-11-24.md) specifies the
-four fields, validation, transition and site rendering for `intent_intro`. It remains page-owned
-for every variant. The separate `intent_intro_text` section is unchanged.
+four fields, validation, transition and site rendering for `intent_intro`. The 2026-12-15 amendment
+adds same-language inheritance from the national Intent for new regions and explicit opt-in for
+existing direct regional Intros. The linked source page is never the Intro text source. This is
+an agreed change, not the currently deployed behavior. The Intro inheritance amendment does not
+affect the separate `intent_intro_text`; see the layout amendment for its planned removal.
 
 The implementation should reuse established section contracts where their semantics are already correct.
 It must not duplicate lead-form or achievement schemas only because the page type is new.
 
-Page-owned editable content is independent for every intent page:
+Except for the explicit Intro inheritance rule above and other documented shared slots,
+page-owned editable content is independent for every intent page:
 
 - the national intent and every regional intent are separate drafts;
 - changing the national intent does not rewrite regional drafts or snapshots;
@@ -289,6 +293,112 @@ The following future sections should be possible without changing the family mod
 - reviews.
 
 Their inclusion in the first implementation is not yet required.
+
+## Layout Amendment: CTA, Source List And Bigtext
+
+2026-12-15. Requirements only. This does not authorize deployment, data edits or republication.
+The target order for this part of a newly assembled intent page is:
+
+`Team CTA top (+ Team CTA lawyers) → source-level list, if applicable → Benefits → Bigtext`.
+The continuation through Price is defined in the CMS-back amendment below.
+
+### Agreed
+
+- Keep Team CTA in the top position only. `intent_team_cta_top_lawyers` is its existing read-only
+  runtime companion, not a second public block. It follows the top CTA switch and has no separate
+  visibility or authoring action. This amendment does not change the current Team CTA default,
+  text inheritance or existing thematic lawyer selection. The catalog-intent exception follows.
+- **Team CTA lawyers on All Services intents only.** Use Home's general qualification ranking (best
+  active, resolved score above 2, with the existing stable order for ties), not its saved selection.
+  Require an eligible public card and a published lawyer profile in the intent's language.
+  National variants select up to five across Ukraine. Regional variants show eligible lawyers
+  whose primary region matches, up to five. If there are fewer than three, top up to three using
+  only eligible lawyers assigned that additional region. Deduplicate by lawyer, retaining primary
+  region priority, and use the same cutoff and ranking within each group. Do not fall back to
+  unrelated cities, another language or a particular practice. If no one qualifies, show CTA
+  text alone and a CMS warning. This does not change selection on Home or on intents sourced
+  from a practice, service or problem. The current runtime companion does not yet implement it.
+- Add the equivalent of the source page's child list after Team CTA. Use the exact linked
+  source variant for the intent's language and region. Catalog intent: the list of practices
+  from All Services. Practice intent: the practice's services. Service intent: the service's
+  problems. Problem intent: no list slot; do not show a disabled placeholder. Reuse the existing
+  components and list rules, including the source list's header. No separate title or item override,
+  copied card data, new hierarchy node or selector. Do not reuse the All Services Hero as a second
+  Intro. The list is independently switchable on the intent and off by default. Do not introduce a
+  change to the source page by changing the intent's visibility.
+- If an enabled list has no matching published cards, omit the block and its navigation entry
+  from the assembled page. Do not block publication or change the stored switch. Distinguish an
+  empty valid list from a missing source in diagnostics.
+- Remove standalone `intent_intro_text` from the target layout and new authoring structure.
+  Do not remove `intent_intro` (Hero) or other page types' Accent text. Preserve prior versions
+  and existing published snapshots. No silent conversion from `intent_intro_text` to Bigtext.
+- Keep Benefits unchanged. Add a separate Bigtext section between Benefits and Price, optional
+  and off by default. The left uses the standard section header from Lawyer actions, without its
+  cards and without increasing its H2 limit: the large parts total at most 40 characters, including
+  their separator. The right uses one standard rich-text field, inherited from the same-language
+  national variant of the same intent, with a regional override and return to inheritance. Never
+  take Bigtext from the linked source page. Keep the shared header inheritance: the large pair
+  inherits together, while small pink and grey text may be overridden independently. Publishing
+  the enabled block requires a nonblank effective body of at most 1,800 visible Unicode code
+  points, including spaces and paragraph separators, excluding markup and link destinations.
+  Empty or over-limit text is a readiness error but may be saved as a draft; preserve it without
+  clipping. The 48-character reference H2 needs editing, not an exception to the shared rule.
+
+## CMS-back Amendment: Guidance, Cases, Reviews And FAQ
+
+2026-12-15. Scope: backend schema, authoring, validation, inheritance, visibility and runtime
+data only. No frontend changes, deployment, data edits or republication are authorized here.
+This extends the earlier V1 structure for intents only.
+
+**Order:** `Benefits → Bigtext → Lawyer actions → Accent text 1 → What to do → Accent text 2
+→ What not to do → Accent text 3 → Cases → Reviews → Price`.
+
+### Agreed
+
+- **Price:** leave the existing section, sources, controls and validators unchanged.
+- **FAQ:** use the [Service FAQ inheritance model](faq-section-unification-specification-2026-12-03.md#видимість-та-успадкування)
+  for Intent FAQ content. A regional intent inherits from its own national intent in the same
+  language, never from the linked page. The large H2 parts inherit together. The small pink
+  continuation, grey text and complete question list can each be overridden or returned to
+  inheritance independently. Do not attach a source or replace content automatically on existing
+  direct regional FAQs; transition explicitly, preserving all local versions and active snapshots.
+  Keep the existing FAQ validity and visibility rules. This does not add an intent-family picker
+  to Intent FAQ or change the automatic Intent Navigation.
+- **Guidance:** add six independently switchable sections before Price, in this exact order:
+  Lawyer actions, Accent text 1, What to do, Accent text 2, What not to do, Accent text 3.
+  All six are optional and off by default. Reuse the matching Service field and validation
+  contracts, including the common section header, guidance items and Accent text format.
+  Regional content inherits from this intent's national variant of the same language; use Service
+  override rules. Do not copy content from the linked source page or initialize empty published
+  versions. Disabled sections can keep working drafts; unfinished disabled blocks do not block
+  the page. Toggling visibility is not a publication of a draft.
+- **Cases, then Reviews:** each has its own visibility switch on the intent and is enabled by
+  default. Compute their card lists; do not copy the linked page's editable content or visibility.
+  For intents sourced from a practice, service or problem, use the linked variant's selection
+  rules in the same language and region, including its existing ordering, regional handling and
+  caps. For All Services intents, select from the general published pool, filtered by the intent's
+  language and region, without restricting it to a thematic node or substituting another language.
+  An empty valid selection does not block page publication. This supersedes the V1 omission of
+  Cases and Reviews from intent pages.
+
+### Lead Block
+
+- Use the same Lead block rules as Service: same default states, visibility, validation and
+  publication. The client form in the body can work without a questionnaire. Its fields and labels
+  come from the published global form of the page's language, never from the linked source page.
+  An update to that global form does not require republishing the intent.
+- Keep the existing heading inheritance separate from the form itself: local heading override,
+  then the national variant of the same
+  intent family and language, then the published global client form heading of that language.
+  An empty local value returns to inheritance on publication.
+- Match Service questionnaire inheritance: a newly created regional intent uses the national
+  questionnaire of the same intent family and language, with inherit, replace or append for its
+  questions. Keep existing locally authored questionnaires, versions and published snapshots.
+  Transition an existing direct questionnaire only on the editor's explicit choice.
+- Verify Lead block off/on against the actual published body placement, with and without a
+  questionnaire. Off must remove the body placement, not just the questions; turning it back on
+  must not publish a draft. Treat this as a shared Service/Intent backend requirement, not an
+  intent-specific workaround. Do not toggle the independent header form.
 
 ## System Relationships And Visible Links
 
@@ -799,7 +909,11 @@ Clients must not infer these states from missing URLs, empty arrays, or generic 
 
 ## Runtime Slot Keys
 
-Intent pages use two semantically separate runtime/read-only slots:
+Intent pages use two mutually exclusive runtime/read-only slots based on the route:
+national/Ukraine uses only `regional_links` (regional links), and a regional intent uses only
+`local_offices` (data for the local office map). Do not include the other slot in the resolved
+page or create a manual toggle. An empty eligible slot is omitted; do not fall back to the
+other slot. This is a CMS-back data contract and does not prescribe a frontend map implementation.
 
 ### `regional_links`
 
@@ -814,7 +928,7 @@ Intent pages use two semantically separate runtime/read-only slots:
 
 - page type: `intent_page`;
 - scope: regional variants only;
-- meaning: real physical offices applicable to the current region;
+- meaning: local map data for real, visible offices in the current route's region only;
 - source: the same office/reference-data resolver contract used by other regional hierarchy pages;
 - empty public result: hide the section, subject to the ordinary page diagnostics contract;
 - not editable in the page section editor.

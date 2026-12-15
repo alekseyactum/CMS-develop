@@ -40,9 +40,21 @@ The optional CTA and its existing fields and behavior are outside this change. T
   these types, the source is the national page of the same type, hierarchy node and language.
 - Regional `title` and `accentTitle` always inherit together. They cannot be overridden locally.
   Regional `lead` and `bigtext` inherit by default and may be overridden independently.
-- Each national and regional Intent variant owns all four Intro fields. The existing one-time
-  Intent title initialization is unchanged; it is not live inheritance.
-- Do not automatically insert or inflect a region name in the Intro heading in this scope.
+- **Intent amendment (agreed 2026-12-15; not yet implemented):** the national Intent owns its Intro.
+  New regional Intents inherit from their own national Intent family in the same language, not
+  from the linked practice, service or problem. Use the same field rules as Service Intro:
+  `title` and `accentTitle` inherit as a pair; `lead` and `bigtext` can be overridden separately.
+  Intro remains required and enabled. CTA behavior and `intent_intro_text` are out of scope.
+- Support `{{location}}` and `{{citySuffix}}` in the national Intent H1 through the same visible-text
+  resolver as services. For example, `Адвокат з розлучень {{location}}` becomes
+  `Адвокат з розлучень` nationally and `Адвокат з розлучень у Львові` in Lviv.
+  Do not insert a location automatically into literal titles. New inherited variants do not
+  create a competing regional title from the former one-time family template.
+- Keep existing direct regional Intro bindings, local versions and published snapshots as they
+  are. The editor explicitly opts in to inheritance; preview and validation then use the working
+  selection. Preserve version history and local optional-field overrides. The public selection
+  changes only on the next confirmed publication that includes this Intro, not on save, repair,
+  ordinary reads or deployment. Background refresh uses only the published inheritance selection.
 
 ## 4. Transition
 
@@ -73,6 +85,8 @@ The optional CTA and its existing fields and behavior are outside this change. T
 Acceptance includes exact boundaries (40/41, 100/101, 600/601), blank required title, empty optional
 fields, an accent that matches and one that does not, rich text whose markup does not count toward
 the limit, and existing over-limit values retained without loss. Use a national/regional pair in the
-same language to verify the locked headings and independent text overrides, a separate Intent pair
-to verify independent content, and UA/RU/EN to verify no cross-language inheritance. Verify on test
-pages or fixtures; compare existing published snapshots for no change.
+same language to verify locked headings and independent text overrides. For Intent check a new
+regional variant, both location markers, an existing direct variant before and after explicit
+opt-in, and unchanged published output until publication. Check that editing the linked service
+does not affect Intro and that neither publication nor background refresh substitutes a source
+from a different language. Verify on test pages or fixtures, without bulk republication.
