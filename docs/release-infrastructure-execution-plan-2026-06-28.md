@@ -628,7 +628,9 @@ Checklist:
 - [ ] After each approved switch, repeat the complete HTTP verification matrix anonymously on the
   real domains for that stage. Check expected status, final URL and language, `gclid` and UTM
   retention, and no unexpected `403/404`, redirect chains, Google sign-in or `run.app`.
-- [ ] Verify access and ownership in Search Console for both mirror domains; prepare the intended canonical sitemap and post-indexing checks under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md#4-google-search-console).
+- [x] Google Ads account readiness for launch — confirmed by the owner on 2026-12-16. Live conversion checks remain separate below.
+- [x] Search Console access and ownership for `actum.ua` and `actum.com.ua` — confirmed by the owner on 2026-12-16.
+- [ ] Prepare the canonical sitemap. Submit it and check indexing only after indexing is explicitly enabled, per the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md#4-google-search-console).
 - [ ] Confirm robots/noindex removal plan.
 - [ ] Confirm forms/integrations are working or explicitly disabled.
 - [ ] Launch with async web GTM on the main thread, without Partytown. Verify active GTM/GA4/Google Ads/Meta scenarios, consent, attribution and performance under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md).
