@@ -632,6 +632,7 @@ Checklist:
 - [x] Search Console access and ownership for `actum.ua` and `actum.com.ua` — confirmed by the owner on 2026-12-16.
 - [ ] Prepare the canonical sitemap. Submit it and check indexing only after indexing is explicitly enabled, per the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md#4-google-search-console).
 - [ ] Confirm robots/noindex removal plan.
+- [x] Interactive office maps on `actum.ua` — fix confirmed by the owner on 2026-12-16. Load balancer logs confirmed that Cloud Armor accepts both activation and result POSTs. The CMS cache update route remains restricted to `preview.actum.ua`.
 - [ ] Confirm forms/integrations are working or explicitly disabled.
 - [ ] Launch with async web GTM on the main thread, without Partytown. Verify active GTM/GA4/Google Ads/Meta scenarios, consent, attribution and performance under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md).
 - [x] Binotel pre-launch integration ([#1789](https://quire.io/w/It8147/1789), 2026-12-16): separate loader, off by default, fallback numbers and preview isolation checked with a stub on [site-front release](https://github.com/re-actum/site-front/tree/4cac774b75eaf84c2e26ef174a2dfa7bd4497ef3).
