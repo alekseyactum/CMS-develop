@@ -634,7 +634,8 @@ Checklist:
 - [ ] Confirm robots/noindex removal plan.
 - [ ] Confirm forms/integrations are working or explicitly disabled.
 - [ ] Launch with async web GTM on the main thread, without Partytown. Verify active GTM/GA4/Google Ads/Meta scenarios, consent, attribution and performance under the [public-launch measurement specification](public-launch-measurement-specification-2026-12-13.md).
-- [ ] Load Binotel separately from web GTM. Verify number substitution, matching `tel:` links, working fallback numbers and call delivery on both domains.
+- [x] Binotel pre-launch integration ([#1789](https://quire.io/w/It8147/1789), 2026-12-16): separate loader, off by default, fallback numbers and preview isolation checked with a stub on [site-front release](https://github.com/re-actum/site-front/tree/4cac774b75eaf84c2e26ef174a2dfa7bd4497ef3).
+- [ ] After provider setup during the `actum.ua` noindex pilot, verify live substitution on desktop and mobile, matching `tel:` links, working fallback and the source of an approved test call in Binotel. Repeat when connecting `actum.com.ua`.
 - [ ] Run final smoke before opening.
 - [ ] Open public access only after explicit approval.
 - [ ] Remove noindex only after explicit approval.
