@@ -116,9 +116,13 @@ public URL surface of `actum.com.ua`, including:
 
 The collected mapping must become an explicit migration artifact for the new CMS routing model.
 
-Before the first public opening, including a noindex pilot, every required legacy source URL for
-that stage must reach the redirect resolver through the planned load balancer URL map, Cloud Armor
-and gateway. This is a site-wide check, not a sample of one practice. Use the
+Decision of 2026-12-17: the stage 1 noindex pilot covers only the new site's published paths,
+navigation and required assets, forms and map routes on `actum.ua`. Keep preview behind IAP.
+An unchanged path used by the new site belongs to stage 1 even if it is also a legacy URL.
+Leave the old site and ad destinations unchanged. Legacy-only source paths are a **stage 2**
+gate: before migrating the old domains or sending legacy traffic to the new site, verify that
+every required source reaches the resolver through the URL map, Cloud Armor and site routing.
+This is a site-wide check, not a sample of one practice. Use the
 [legacy redirect admission requirements](redirects-specification-2026-09-13.md#a1-допуск-старых-адресов-к-публичному-входу)
 for the closed-contour check and the anonymous verification after the approved switch.
 

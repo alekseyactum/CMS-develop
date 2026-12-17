@@ -616,17 +616,28 @@ Goal: prepare the controlled public opening without combining it with an acciden
 
 Checklist:
 
-- [ ] Confirm public go-live date/window.
-- [ ] Confirm old site rollback/fallback mechanism.
-- [ ] Confirm DNS or LB traffic switch plan.
+- [ ] Stage 1 (decision 2026-12-17): confirm the window and rollback for `actum.ua` alone.
+  Keep `noindex, nofollow`, preview IAP, old domains, DNS and ad links unchanged. Before opening,
+  check current published UA/RU/EN paths including regions and redirect **targets**, navigation,
+  assets, forms and map routes against the release entry. Legacy-only sources are not a pilot gate.
+- [x] Closed stage 1 check, 2026-12-17: all 13,444 paths in the release CMS sitemap (UA 4,572,
+  RU 4,440, EN 4,432; 19 types) matched the deployed GET/HEAD path rule. This is not a full crawl.
+  Anonymous sample: 29 redirects to Google login and 5 expected denials on the apex. IAP and
+  noindex unchanged, rollback dry-run passed. Recheck if routes or policies change.
+- [x] Preview and form UI, closed release: preview entry 307 and page 200 in logs; separate
+  Next.js `_rsc` requests without the preview parameter returned 400. Client (inline and modal),
+  partnership and career forms rendered after login. No new leads submitted. Existing client
+  and partnership POSTs returned 200 on both apex and CMS; career 200 confirmed only at CMS.
+- [ ] Stage 2: confirm switch window, old site rollback/fallback and DNS or LB traffic switch plan.
 - [ ] Confirm `https://actum.ua` as the canonical default and `https://actum.com.ua` as a serving mirror under the [canonical specification](canonical-management-specification-2026-12-06.md).
-- [ ] Confirm permanent one-hop redirects for approved legacy paths and host/protocol normalization, without redirecting active mirror pages just because their canonical differs.
-- [ ] Before public opening (including the noindex pilot), inventory legacy URLs across the entire site,
-  including ad landing URLs. Verify admission on the closed contour against the planned URL map,
-  Cloud Armor and gateway. Use the [legacy redirect admission requirements](redirects-specification-2026-09-13.md#a1-допуск-старых-адресов-к-публичному-входу);
+- [ ] Stage 2: confirm permanent one-hop redirects for approved legacy paths and host/protocol normalization, without redirecting active mirror pages just because their canonical differs.
+- [ ] Stage 2, **before** migrating old domains or legacy traffic: inventory legacy sources across the
+  entire site, including ad landing URLs. Verify admission on the closed contour against the planned
+  URL map, Cloud Armor and site routing. Use the [legacy redirect admission requirements](redirects-specification-2026-09-13.md#a1-допуск-старых-адресов-к-публичному-входу);
   the family-practice list is a starting point, not the migration scope.
-- [ ] After each approved switch, repeat the complete HTTP verification matrix anonymously on the
-  real domains for that stage. Check expected status, final URL and language, `gclid` and UTM
+- [ ] After each approved switch, repeat **that stage's** HTTP matrix anonymously on the real domains.
+  A path linked or used on the new site is mandatory from stage 1 even if it is also a legacy path.
+  Check expected status, final URL and language, `gclid` and UTM
   retention, and no unexpected `403/404`, redirect chains, Google sign-in or `run.app`.
 - [x] Google Ads account readiness for launch — confirmed by the owner on 2026-12-16. Live conversion checks remain separate below.
 - [x] Search Console access and ownership for `actum.ua` and `actum.com.ua` — confirmed by the owner on 2026-12-16.
@@ -656,9 +667,9 @@ Stop if:
 
 - either public mirror is opened, or indexing is enabled, without the corresponding explicit approval
   or before the agreed readiness checks pass;
-- old site rollback path is unavailable;
-- a required legacy URL is blocked before it reaches the redirect resolver, or the site's migration
-  verification matrix has not been completed for this stage;
+- rollback for the current stage is unavailable;
+- a required URL fails or the current stage's verification matrix is incomplete. A blocked legacy-only
+  source stops stage 2, not the `actum.ua` pilot;
 - critical content is missing;
 - no one owns post-launch monitoring.
 
