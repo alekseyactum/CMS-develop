@@ -26,6 +26,10 @@ contact settings, give runtime blocks a draft lifecycle, or move layout content 
 Header, footer, footer practices, and contact settings are layout-level data.
 They must not be copied into every page snapshot.
 
+[Ready public delivery, stage 1](public-ready-delivery-specification-2026-12-17.md) defines
+the target serving model. Current runtime data means the effective published result for
+the locale, not a requirement to rebuild navigation on each visitor request.
+
 The public frontend reads two separate payloads:
 
 - page payload: published content for the current page;

@@ -898,6 +898,10 @@ Current backend implementation direction:
 
 ## Decision 14: Frontend Rendering Boundary And Section Specification
 
+Target amendment, 2026-12-17: [ready public delivery and four acceptance stages](public-ready-delivery-specification-2026-12-17.md).
+The CMS prepares the published page and the separate locale layout before serving visitors,
+including when the Next.js and CDN caches are off. This is a requirement, not a rollout record.
+
 The public frontend must render pages from published public contracts.
 
 The frontend must not know about draft or authoring tables and must not decide what is publishable.

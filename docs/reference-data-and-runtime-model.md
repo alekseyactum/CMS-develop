@@ -389,6 +389,10 @@ registry, not dynamic hierarchy rewriting.
 
 ## Snapshot And Stale Policy
 
+The [ready public delivery specification](public-ready-delivery-specification-2026-12-17.md)
+extends this boundary to the complete public response, including generated links and
+JSON-LD. Shared layout data is prepared separately, not copied into page snapshots.
+
 Target amendment, 2026-10-12: [Stale page refresh contract](stale-page-refresh-contract-2026-10-12.md)
 now owns automatic refresh policy, queue timing and delivery. It replaces the original manual-only and
 explicit-object-refs-only limits below as implementation requirements, not as a claim that the new
